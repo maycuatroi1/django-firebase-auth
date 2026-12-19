@@ -6,7 +6,6 @@ from supabase.client import SupabaseException
 SUPABASE_URL = getattr(settings, "SUPABASE_URL", None)
 SUPABASE_KEY = getattr(settings, "SUPABASE_KEY", None)
 
-# Initialize SDK
 try:
     supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
 except SupabaseException as e:
@@ -17,16 +16,12 @@ except SupabaseException as e:
 
 
 def reload_settings(*args, **kwargs):
-    setting_changed.send(
-        sender=__name__,
-        setting="SUPABASE_URL",
-        value=SUPABASE_URL,
-    )
-    setting_changed.send(
-        sender=__name__,
-        setting="SUPABASE_KEY",
-        value=SUPABASE_KEY,
-    )
+    global SUPABASE_URL, SUPABASE_KEY
+    setting = kwargs.get("setting")
+    if setting == "SUPABASE_URL":
+        SUPABASE_URL = kwargs.get("value")
+    elif setting == "SUPABASE_KEY":
+        SUPABASE_KEY = kwargs.get("value")
 
 
 setting_changed.connect(reload_settings)

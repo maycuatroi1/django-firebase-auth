@@ -1,5 +1,8 @@
 include LICENSE
-include README.rst
-recursive-include django_firebase_auth *
 include README.md
+include SECURITY.md
 include version.txt
+recursive-include django_firebase_auth *.py
+recursive-include abstract_auth *.py
+recursive-include django_supabase_auth *.py
+global-exclude __pycache__ *.py[cod]

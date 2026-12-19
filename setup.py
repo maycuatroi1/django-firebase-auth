@@ -12,9 +12,9 @@ os.chdir(os.path.normpath(os.path.join(os.path.abspath(__file__), os.pardir)))
 setup(
     name="django-firebase-auth",
     version=version,
-    packages=find_packages(),
+    packages=find_packages(exclude=["tests", "tests.*"]),
     install_requires=["firebase-admin", "djangorestframework"],
-    url="https://github.com/maycuatroi/django-firebase-auth",
+    url="https://github.com/maycuatroi1/django-firebase-auth",
     include_package_data=True,
     license="MIT License",
     description="Django authentication middle ware using Firebase Authentication Service",
