@@ -54,7 +54,7 @@ urlpatterns = [
 ]
 ```
 
-The login view expects a `firebase_auth_token` in the request body and returns the authenticated user.
+The login view expects a `firebase_auth_token` in the request body and returns the DRF auth token for the authenticated user. Tokens must carry `email_verified=True`; accounts are matched by provider `uid` first and existing UID bindings are never overwritten. Set `FIREBASE_AUTH_ALLOW_EMAIL_LINKING = False` to disallow linking verified emails to pre-existing Django users without a profile.
 
 ## Front-end Integration
 

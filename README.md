@@ -69,6 +69,12 @@ REST_FRAMEWORK = {
 }
 ```
 
+#### 4. Security behavior
+
+- ID tokens must have `email_verified=True`. Unverified tokens are rejected with HTTP 401 (`email_not_verified`).
+- Accounts are resolved by Firebase `uid` first. An existing profile bound to one `uid` is never rebound to another `uid`.
+- Verified emails can link once to a pre-existing Django user that does not yet have a Firebase profile. Set `FIREBASE_AUTH_ALLOW_EMAIL_LINKING = False` in `settings.py` to disable automatic linking by email.
+
 # Generate Firebase Credentials file
 
 To generate a private key file for your service account:
